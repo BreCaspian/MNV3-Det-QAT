@@ -1,0 +1,36 @@
+(torch) 16:34 😀 yao@robot:~/TEST/MobileNetV3-QAT$ export PYTHONPATH=mnv3/src:. && python qat_trt/retinanet/train_qat.py --data_root /home/yao/TEST/MobileNetV3-QAT/dataset --num_classes 1 --img_size 640 --epochs 50 --batch_size 8 --output_dir ./qat_trt/retinanet/checkpoints
+/home/yao/miniconda3/envs/torch/lib/python3.10/site-packages/torchvision/models/_utils.py:135: UserWarning: Using 'backbone_name' as positional parameter(s) is deprecated since 0.13 and may be removed in the future. Please use keyword parameter(s) instead.
+  warnings.warn(
+Epoch 1/50 | train_loss 2.5080 | val_loss 2.4480 | time 16.2s
+Epoch 2/50 | train_loss 2.4113 | val_loss 2.4552 | time 15.6s
+Epoch 3/50 | train_loss 2.3427 | val_loss 2.3380 | time 15.4s
+Epoch 4/50 | train_loss 2.2821 | val_loss 2.2181 | time 15.8s
+Epoch 5/50 | train_loss 2.1576 | val_loss 2.1796 | time 16.1s
+Epoch 6/50 | train_loss 2.0856 | val_loss 2.0567 | time 16.2s
+Epoch 7/50 | train_loss 1.9035 | val_loss 2.1328 | time 15.7s
+Epoch 8/50 | train_loss 1.8113 | val_loss 1.5549 | time 15.6s
+Epoch 9/50 | train_loss 1.5393 | val_loss 1.4359 | time 16.1s
+Epoch 10/50 | train_loss 1.4004 | val_loss 1.3594 | time 16.2s
+Epoch 11/50 | train_loss 1.1919 | val_loss 1.2062 | time 16.2s
+Epoch 12/50 | train_loss 1.0502 | val_loss 1.1358 | time 15.8s
+Epoch 13/50 | train_loss 0.9515 | val_loss 1.1932 | time 15.5s
+Epoch 14/50 | train_loss 0.9123 | val_loss 1.0007 | time 15.9s
+Epoch 15/50 | train_loss 0.8270 | val_loss 0.9933 | time 15.8s
+Epoch 16/50 | train_loss 0.8010 | val_loss 0.9401 | time 15.9s
+Epoch 17/50 | train_loss 0.7515 | val_loss 1.0285 | time 15.5s
+Epoch 18/50 | train_loss 0.7274 | val_loss 0.9566 | time 15.4s
+Epoch 19/50 | train_loss 0.7253 | val_loss 0.9895 | time 19.4s
+Epoch 20/50 | train_loss 0.7322 | val_loss 0.9286 | time 20.5s
+Epoch 21/50 | train_loss 0.6164 | val_loss 0.9358 | time 19.9s
+Epoch 22/50 | train_loss 0.5833 | val_loss 0.8999 | time 17.0s
+Epoch 23/50 | train_loss 0.5491 | val_loss 0.9247 | time 20.6s
+Epoch 24/50 | train_loss 0.5061 | val_loss 0.9521 | time 18.3s
+Epoch 25/50 | train_loss 0.4981 | val_loss 0.9906 | time 15.8s
+Epoch 26/50 | train_loss 0.5018 | val_loss 0.9254 | time 15.7s
+Epoch 27/50 | train_loss 0.4947 | val_loss 1.0414 | time 15.8s
+Epoch 28/50 | train_loss 0.4766 | val_loss 1.0022 | time 15.5s
+Epoch 29/50 | train_loss 0.4328 | val_loss 1.0258 | time 15.5s
+Epoch 30/50 | train_loss 0.4205 | val_loss 1.0352 | time 15.8s
+Epoch 31/50 | train_loss 0.4425 | val_loss 1.0703 | time 15.7s
+Epoch 32/50 | train_loss 0.3920 | val_loss 1.2312 | time 15.2s
+Early stopping triggered.

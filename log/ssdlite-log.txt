@@ -1,0 +1,724 @@
+(torch) 16:55 😀 yao@robot:~/TEST/MobileNetV3-QAT$ export PYTHONPATH=mnv3/src:. && python qat_trt/ssdlite/train_qat.py \
+  --data_root /home/yao/TEST/MobileNetV3-QAT/dataset \
+  --num_classes 2 \
+  --weights none \
+  --img_size 320 \
+  --epochs 50 \
+  --batch_size 8 \
+  --output_dir ./qat_trt/ssdlite/checkpoints
+Epoch 1/50 | train_loss 10.1135 | val_loss 7.3982 | time 9.3s
+Epoch 2/50 | train_loss 6.7989 | val_loss 6.9809 | time 8.7s
+Epoch 3/50 | train_loss 5.9213 | val_loss 6.2413 | time 8.9s
+Epoch 4/50 | train_loss 5.1108 | val_loss 5.9755 | time 9.1s
+Epoch 5/50 | train_loss 4.7468 | val_loss 5.3827 | time 8.6s
+Epoch 6/50 | train_loss 4.2924 | val_loss 5.5901 | time 8.5s
+Epoch 7/50 | train_loss 4.0022 | val_loss 5.2159 | time 8.2s
+Epoch 8/50 | train_loss 3.7830 | val_loss 5.3514 | time 8.4s
+Epoch 9/50 | train_loss 3.6852 | val_loss 5.2595 | time 8.5s
+Epoch 10/50 | train_loss 3.5834 | val_loss 4.8107 | time 8.7s
+Epoch 11/50 | train_loss 3.3464 | val_loss 4.6894 | time 8.4s
+Epoch 12/50 | train_loss 3.1015 | val_loss 4.7791 | time 8.5s
+Epoch 13/50 | train_loss 2.9972 | val_loss 4.9146 | time 8.7s
+Epoch 14/50 | train_loss 2.9320 | val_loss 4.8109 | time 8.7s
+Epoch 15/50 | train_loss 2.7516 | val_loss 4.8447 | time 8.6s
+Epoch 16/50 | train_loss 2.7570 | val_loss 4.9222 | time 8.7s
+Epoch 17/50 | train_loss 2.6404 | val_loss 4.8614 | time 8.5s
+Epoch 18/50 | train_loss 2.4147 | val_loss 4.8717 | time 8.8s
+Epoch 19/50 | train_loss 2.5565 | val_loss 4.6782 | time 8.6s
+Epoch 20/50 | train_loss 2.3847 | val_loss 4.7894 | time 8.7s
+Epoch 21/50 | train_loss 2.4109 | val_loss 4.7722 | time 8.7s
+Epoch 22/50 | train_loss 2.2473 | val_loss 4.9143 | time 8.4s
+Epoch 23/50 | train_loss 2.1930 | val_loss 5.0272 | time 8.3s
+Epoch 24/50 | train_loss 2.1801 | val_loss 4.9151 | time 8.2s
+Epoch 25/50 | train_loss 2.1164 | val_loss 4.8435 | time 8.6s
+Epoch 26/50 | train_loss 1.9400 | val_loss 4.8853 | time 8.3s
+Epoch 27/50 | train_loss 2.0555 | val_loss 5.0303 | time 8.4s
+Epoch 28/50 | train_loss 1.9836 | val_loss 4.9469 | time 8.3s
+Epoch 29/50 | train_loss 1.9309 | val_loss 5.0419 | time 8.5s
+Early stopping triggered.
+(torch) 17:02 😀 yao@robot:~/TEST/MobileNetV3-QAT$ 
+
+(torch) 17:05 😀 yao@robot:~/TEST/MobileNetV3-QAT$ trtexec \
+  --onnx=./qat_trt/ssdlite/ssdlite_qat_raw.onnx \
+  --saveEngine=./qat_trt/ssdlite/ssdlite_qat_int8.engine \
+  --fp16 --int8
+&&&& RUNNING TensorRT.trtexec [TensorRT v101401] [b48] # trtexec --onnx=./qat_trt/ssdlite/ssdlite_qat_raw.onnx --saveEngine=./qat_trt/ssdlite/ssdlite_qat_int8.engine --fp16 --int8
+[01/02/2026-17:06:13] [W] Weakly-typed networks have been deprecated in TensorRT. You can use the AutoCast tool (https://nvidia.github.io/TensorRT-Model-Optimizer/guides/8_autocast.html) to convert the network to be strongly typed.
+[01/02/2026-17:06:13] [I] === Model Options ===
+[01/02/2026-17:06:13] [I] Format: ONNX
+[01/02/2026-17:06:13] [I] Model: ./qat_trt/ssdlite/ssdlite_qat_raw.onnx
+[01/02/2026-17:06:13] [I] Output:
+[01/02/2026-17:06:13] [I] === Build Options ===
+[01/02/2026-17:06:13] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[01/02/2026-17:06:13] [I] avgTiming: 8
+[01/02/2026-17:06:13] [I] Precision: FP32+FP16+INT8
+[01/02/2026-17:06:13] [I] LayerPrecisions: 
+[01/02/2026-17:06:13] [I] Layer Device Types: 
+[01/02/2026-17:06:13] [I] Decomposable Attentions: 
+[01/02/2026-17:06:13] [I] Calibration: Dynamic
+[01/02/2026-17:06:13] [I] Refit: Disabled
+[01/02/2026-17:06:13] [I] Strip weights: Disabled
+[01/02/2026-17:06:13] [I] Version Compatible: Disabled
+[01/02/2026-17:06:13] [I] ONNX Plugin InstanceNorm: Disabled
+[01/02/2026-17:06:13] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+[01/02/2026-17:06:13] [I] TensorRT runtime: full
+[01/02/2026-17:06:13] [I] Lean DLL Path: 
+[01/02/2026-17:06:13] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[01/02/2026-17:06:13] [I] Exclude Lean Runtime: Disabled
+[01/02/2026-17:06:13] [I] Sparsity: Disabled
+[01/02/2026-17:06:13] [I] Safe mode: Disabled
+[01/02/2026-17:06:13] [I] Build DLA standalone loadable: Disabled
+[01/02/2026-17:06:13] [I] Allow GPU fallback for DLA: Disabled
+[01/02/2026-17:06:13] [I] DirectIO mode: Disabled
+[01/02/2026-17:06:13] [I] Restricted mode: Disabled
+[01/02/2026-17:06:13] [I] Skip inference: Disabled
+[01/02/2026-17:06:13] [I] Save engine: ./qat_trt/ssdlite/ssdlite_qat_int8.engine
+[01/02/2026-17:06:13] [I] Load engine: 
+[01/02/2026-17:06:13] [I] Profiling verbosity: 0
+[01/02/2026-17:06:13] [I] Tactic sources: Using default tactic sources
+[01/02/2026-17:06:13] [I] timingCacheMode: local
+[01/02/2026-17:06:13] [I] timingCacheFile: 
+[01/02/2026-17:06:13] [I] Enable Compilation Cache: Enabled
+[01/02/2026-17:06:13] [I] Enable Monitor Memory: Disabled
+[01/02/2026-17:06:13] [I] errorOnTimingCacheMiss: Disabled
+[01/02/2026-17:06:13] [I] Preview Features: Use default preview flags.
+[01/02/2026-17:06:13] [I] MaxAuxStreams: -1
+[01/02/2026-17:06:13] [I] BuilderOptimizationLevel: -1
+[01/02/2026-17:06:13] [I] MaxTactics: -1
+[01/02/2026-17:06:13] [I] Calibration Profile Index: 0
+[01/02/2026-17:06:13] [I] Weight Streaming: Disabled
+[01/02/2026-17:06:13] [I] Runtime Platform: Same As Build
+[01/02/2026-17:06:13] [I] Debug Tensors: 
+[01/02/2026-17:06:13] [I] Distributive Independence: Disabled
+[01/02/2026-17:06:13] [I] Mark Unfused Tensors As Debug Tensors: Disabled
+[01/02/2026-17:06:13] [I] Input(s)s format: fp32:CHW
+[01/02/2026-17:06:13] [I] Output(s)s format: fp32:CHW
+[01/02/2026-17:06:13] [I] Input build shapes: model
+[01/02/2026-17:06:13] [I] Input calibration shapes: model
+[01/02/2026-17:06:13] [I] === System Options ===
+[01/02/2026-17:06:13] [I] Device: 0
+[01/02/2026-17:06:13] [I] DLACore: 
+[01/02/2026-17:06:13] [I] Plugins:
+[01/02/2026-17:06:13] [I] setPluginsToSerialize:
+[01/02/2026-17:06:13] [I] dynamicPlugins:
+[01/02/2026-17:06:13] [I] ignoreParsedPluginLibs: 0
+[01/02/2026-17:06:13] [I] 
+[01/02/2026-17:06:13] [I] === Inference Options ===
+[01/02/2026-17:06:13] [I] Batch: Explicit
+[01/02/2026-17:06:13] [I] Input inference shapes: model
+[01/02/2026-17:06:13] [I] Iterations: 10
+[01/02/2026-17:06:13] [I] Duration: 3s (+ 200ms warm up)
+[01/02/2026-17:06:13] [I] Sleep time: 0ms
+[01/02/2026-17:06:13] [I] Idle time: 0ms
+[01/02/2026-17:06:13] [I] Inference Streams: 1
+[01/02/2026-17:06:13] [I] ExposeDMA: Disabled
+[01/02/2026-17:06:13] [I] Data transfers: Enabled
+[01/02/2026-17:06:13] [I] Spin-wait: Disabled
+[01/02/2026-17:06:13] [I] Multithreading: Disabled
+[01/02/2026-17:06:13] [I] CUDA Graph: Disabled
+[01/02/2026-17:06:13] [I] Separate profiling: Disabled
+[01/02/2026-17:06:13] [I] Time Deserialize: Disabled
+[01/02/2026-17:06:13] [I] Time Refit: Disabled
+[01/02/2026-17:06:13] [I] NVTX verbosity: 0
+[01/02/2026-17:06:13] [I] Persistent Cache Ratio: 0
+[01/02/2026-17:06:13] [I] Optimization Profile Index: 0
+[01/02/2026-17:06:13] [I] Weight Streaming Budget: 100.000000%
+[01/02/2026-17:06:13] [I] Inputs:
+[01/02/2026-17:06:13] [I] Debug Tensor Save Destinations:
+[01/02/2026-17:06:13] [I] Dump All Debug Tensor in Formats: 
+[01/02/2026-17:06:13] [I] === Reporting Options ===
+[01/02/2026-17:06:13] [I] Verbose: Disabled
+[01/02/2026-17:06:13] [I] Averages: 10 inferences
+[01/02/2026-17:06:13] [I] Percentiles: 90,95,99
+[01/02/2026-17:06:13] [I] Dump refittable layers:Disabled
+[01/02/2026-17:06:13] [I] Dump output: Disabled
+[01/02/2026-17:06:13] [I] Profile: Disabled
+[01/02/2026-17:06:13] [I] Export timing to JSON file: 
+[01/02/2026-17:06:13] [I] Export output to JSON file: 
+[01/02/2026-17:06:13] [I] Export profile to JSON file: 
+[01/02/2026-17:06:13] [I] 
+[01/02/2026-17:06:13] [I] === Device Information ===
+[01/02/2026-17:06:13] [I] Available Devices: 
+[01/02/2026-17:06:13] [I]   Device 0: "NVIDIA GeForce RTX 3060 Laptop GPU" UUID: GPU-60822795-f300-0db7-f8ec-5fd1a5a442e8
+[01/02/2026-17:06:13] [I] Selected Device: NVIDIA GeForce RTX 3060 Laptop GPU
+[01/02/2026-17:06:13] [I] Selected Device ID: 0
+[01/02/2026-17:06:13] [I] Selected Device UUID: GPU-60822795-f300-0db7-f8ec-5fd1a5a442e8
+[01/02/2026-17:06:13] [I] Compute Capability: 8.6
+[01/02/2026-17:06:13] [I] SMs: 30
+[01/02/2026-17:06:13] [I] Device Global Memory: 5778 MiB
+[01/02/2026-17:06:13] [I] Shared Memory per SM: 100 KiB
+[01/02/2026-17:06:13] [I] Memory Bus Width: 192 bits (ECC disabled)
+[01/02/2026-17:06:13] [I] Application Compute Clock Rate: 1.425 GHz
+[01/02/2026-17:06:13] [I] Application Memory Clock Rate: 7.001 GHz
+[01/02/2026-17:06:13] [I] 
+[01/02/2026-17:06:13] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[01/02/2026-17:06:13] [I] 
+[01/02/2026-17:06:13] [I] TensorRT version: 10.14.1
+[01/02/2026-17:06:13] [I] Loading standard plugins
+[01/02/2026-17:06:13] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 28, GPU 1213 (MiB)
+[01/02/2026-17:06:14] [I] Start parsing network model.
+[01/02/2026-17:06:14] [I] [TRT] ----------------------------------------------------------------
+[01/02/2026-17:06:14] [I] [TRT] Input filename:   ./qat_trt/ssdlite/ssdlite_qat_raw.onnx
+[01/02/2026-17:06:14] [I] [TRT] ONNX IR version:  0.0.8
+[01/02/2026-17:06:14] [I] [TRT] Opset version:    17
+[01/02/2026-17:06:14] [I] [TRT] Producer name:    pytorch
+[01/02/2026-17:06:14] [I] [TRT] Producer version: 2.9.1
+[01/02/2026-17:06:14] [I] [TRT] Domain:           
+[01/02/2026-17:06:14] [I] [TRT] Model version:    0
+[01/02/2026-17:06:14] [I] [TRT] Doc string:       
+[01/02/2026-17:06:14] [I] [TRT] ----------------------------------------------------------------
+[01/02/2026-17:06:14] [I] Finished parsing network model. Parse time: 0.0467876
+[01/02/2026-17:06:14] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +192, GPU +4, now: CPU 512, GPU 1219 (MiB)
+[01/02/2026-17:06:14] [W] [TRT] Calibrator won't be used in explicit quantization mode. Please insert Quantize/Dequantize layers to indicate which tensors to quantize/dequantize.
+[01/02/2026-17:06:14] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[01/02/2026-17:06:14] [I] [TRT] Compiler backend is used during engine build.
+[01/02/2026-17:10:05] [I] [TRT] Detected 1 inputs and 15 output network tensors.
+[01/02/2026-17:10:08] [I] [TRT] Total Host Persistent Memory: 707840 bytes
+[01/02/2026-17:10:08] [I] [TRT] Total Device Persistent Memory: 18432 bytes
+[01/02/2026-17:10:08] [I] [TRT] Max Scratch Memory: 78336 bytes
+[01/02/2026-17:10:08] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 442 steps to complete.
+[01/02/2026-17:10:08] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 20.9926ms to assign 6 blocks to 442 nodes requiring 7509504 bytes.
+[01/02/2026-17:10:08] [I] [TRT] Total Activation Memory: 7508992 bytes
+[01/02/2026-17:10:08] [I] [TRT] Total Weights Memory: 7608884 bytes
+[01/02/2026-17:10:08] [I] [TRT] Compiler backend is used during engine execution.
+[01/02/2026-17:10:08] [I] [TRT] Engine generation completed in 234.196 seconds.
+[01/02/2026-17:10:08] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 1 MiB, GPU 201 MiB
+[01/02/2026-17:10:09] [I] Created engine with size: 9.27421 MiB
+[01/02/2026-17:10:09] [I] Engine built in 235.146 sec.
+[01/02/2026-17:10:09] [I] [TRT] Loaded engine size: 9 MiB
+[01/02/2026-17:10:09] [I] Engine deserialized in 0.019836 sec.
+[01/02/2026-17:10:09] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:10:09] [I] Setting persistentCacheLimit to 0 bytes.
+[01/02/2026-17:10:09] [I] Created execution context with device memory size: 7.16113 MiB
+[01/02/2026-17:10:09] [I] Using random values for input input
+[01/02/2026-17:10:09] [I] Input binding for input with dimensions 1x3x320x320 is created.
+[01/02/2026-17:10:09] [I] Output binding for bbox_regression with dimensions 1x3234x4 is created.
+[01/02/2026-17:10:09] [I] Output binding for cls_logits with dimensions 1x3234x2 is created.
+[01/02/2026-17:10:09] [I] Output binding for anchors with dimensions 3234x4 is created.
+[01/02/2026-17:10:09] [I] Starting inference
+[01/02/2026-17:10:12] [I] Warmup completed 143 queries over 200 ms
+[01/02/2026-17:10:12] [I] Timing trace has 2186 queries over 3.00439 s
+[01/02/2026-17:10:12] [I] 
+[01/02/2026-17:10:12] [I] === Trace details ===
+[01/02/2026-17:10:12] [I] Trace averages of 10 runs:
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34482 ms - Host latency: 1.48295 ms (enqueue 0.720042 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34359 ms - Host latency: 1.48354 ms (enqueue 0.692963 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34482 ms - Host latency: 1.48518 ms (enqueue 0.67887 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.344 ms - Host latency: 1.48168 ms (enqueue 0.707336 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34533 ms - Host latency: 1.48713 ms (enqueue 0.685158 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34462 ms - Host latency: 1.48672 ms (enqueue 0.671295 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34635 ms - Host latency: 1.48953 ms (enqueue 0.701917 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34442 ms - Host latency: 1.486 ms (enqueue 0.704684 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34287 ms - Host latency: 1.48427 ms (enqueue 0.690475 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34574 ms - Host latency: 1.48755 ms (enqueue 0.693939 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34553 ms - Host latency: 1.48602 ms (enqueue 0.698788 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3443 ms - Host latency: 1.48113 ms (enqueue 0.751874 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34472 ms - Host latency: 1.48242 ms (enqueue 0.725531 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34676 ms - Host latency: 1.48884 ms (enqueue 0.741528 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34728 ms - Host latency: 1.48687 ms (enqueue 0.707727 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34604 ms - Host latency: 1.48356 ms (enqueue 0.729245 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3484 ms - Host latency: 1.4916 ms (enqueue 0.736581 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34851 ms - Host latency: 1.49363 ms (enqueue 0.730908 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34738 ms - Host latency: 1.48834 ms (enqueue 0.733469 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34554 ms - Host latency: 1.48862 ms (enqueue 0.679166 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34615 ms - Host latency: 1.48597 ms (enqueue 0.67168 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34657 ms - Host latency: 1.48674 ms (enqueue 0.690613 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34431 ms - Host latency: 1.48713 ms (enqueue 0.729199 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3479 ms - Host latency: 1.49035 ms (enqueue 0.738739 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.36816 ms - Host latency: 1.50974 ms (enqueue 0.738245 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34574 ms - Host latency: 1.48973 ms (enqueue 0.724811 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42562 ms - Host latency: 1.56694 ms (enqueue 0.736481 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.4595 ms - Host latency: 1.60126 ms (enqueue 0.725641 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.446 ms - Host latency: 1.59019 ms (enqueue 0.7508 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43023 ms - Host latency: 1.57357 ms (enqueue 0.725043 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42224 ms - Host latency: 1.56127 ms (enqueue 0.703174 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42857 ms - Host latency: 1.57401 ms (enqueue 0.704236 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34493 ms - Host latency: 1.48839 ms (enqueue 0.684546 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43493 ms - Host latency: 1.57801 ms (enqueue 0.712793 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.44179 ms - Host latency: 1.5842 ms (enqueue 0.728955 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42192 ms - Host latency: 1.56432 ms (enqueue 0.704645 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.438 ms - Host latency: 1.58125 ms (enqueue 0.858466 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.44382 ms - Host latency: 1.58304 ms (enqueue 0.723279 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42141 ms - Host latency: 1.56158 ms (enqueue 0.711157 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34083 ms - Host latency: 1.4815 ms (enqueue 0.680804 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42418 ms - Host latency: 1.56738 ms (enqueue 0.702319 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43893 ms - Host latency: 1.58201 ms (enqueue 0.716138 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.49116 ms - Host latency: 1.63439 ms (enqueue 0.71073 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43329 ms - Host latency: 1.5759 ms (enqueue 0.736395 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42899 ms - Host latency: 1.5707 ms (enqueue 0.708496 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42306 ms - Host latency: 1.56537 ms (enqueue 0.726184 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34277 ms - Host latency: 1.4842 ms (enqueue 0.700403 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43361 ms - Host latency: 1.57807 ms (enqueue 0.717285 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.45256 ms - Host latency: 1.59124 ms (enqueue 0.722778 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.45335 ms - Host latency: 1.59754 ms (enqueue 0.712848 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.44323 ms - Host latency: 1.58817 ms (enqueue 0.717249 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.45153 ms - Host latency: 1.59001 ms (enqueue 0.833179 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3995 ms - Host latency: 1.5418 ms (enqueue 0.729889 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43656 ms - Host latency: 1.58088 ms (enqueue 0.731281 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.39951 ms - Host latency: 1.53854 ms (enqueue 0.725012 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43563 ms - Host latency: 1.57307 ms (enqueue 0.733459 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43431 ms - Host latency: 1.57283 ms (enqueue 0.739178 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43113 ms - Host latency: 1.56843 ms (enqueue 0.724298 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43074 ms - Host latency: 1.57093 ms (enqueue 1.00945 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.38046 ms - Host latency: 1.52339 ms (enqueue 0.718243 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.39161 ms - Host latency: 1.53721 ms (enqueue 0.691943 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42683 ms - Host latency: 1.56909 ms (enqueue 0.726697 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43032 ms - Host latency: 1.56869 ms (enqueue 0.7271 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42939 ms - Host latency: 1.56923 ms (enqueue 0.704419 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43799 ms - Host latency: 1.58116 ms (enqueue 0.705994 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43708 ms - Host latency: 1.57981 ms (enqueue 0.713245 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42449 ms - Host latency: 1.57007 ms (enqueue 0.706836 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34788 ms - Host latency: 1.49243 ms (enqueue 0.69176 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42368 ms - Host latency: 1.56516 ms (enqueue 0.712573 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43003 ms - Host latency: 1.56947 ms (enqueue 0.72782 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.41986 ms - Host latency: 1.56119 ms (enqueue 0.719116 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42172 ms - Host latency: 1.55946 ms (enqueue 0.712634 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.4197 ms - Host latency: 1.55892 ms (enqueue 0.694519 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34194 ms - Host latency: 1.48107 ms (enqueue 0.697925 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42585 ms - Host latency: 1.56644 ms (enqueue 0.726624 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42406 ms - Host latency: 1.56654 ms (enqueue 0.735779 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42307 ms - Host latency: 1.56169 ms (enqueue 0.720508 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42954 ms - Host latency: 1.57083 ms (enqueue 0.720166 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.4248 ms - Host latency: 1.56163 ms (enqueue 0.734497 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.37872 ms - Host latency: 1.52147 ms (enqueue 0.709082 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.39357 ms - Host latency: 1.53586 ms (enqueue 0.782629 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.43865 ms - Host latency: 1.58041 ms (enqueue 0.689539 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42173 ms - Host latency: 1.55854 ms (enqueue 0.731677 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.42952 ms - Host latency: 1.56678 ms (enqueue 0.72467 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.41003 ms - Host latency: 1.54967 ms (enqueue 0.715723 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.38639 ms - Host latency: 1.52513 ms (enqueue 0.687476 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.36725 ms - Host latency: 1.5106 ms (enqueue 0.706689 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3434 ms - Host latency: 1.48628 ms (enqueue 0.687585 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34778 ms - Host latency: 1.48889 ms (enqueue 0.671008 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34883 ms - Host latency: 1.48735 ms (enqueue 0.689978 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34858 ms - Host latency: 1.48879 ms (enqueue 0.690222 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34922 ms - Host latency: 1.49307 ms (enqueue 0.696899 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34779 ms - Host latency: 1.49214 ms (enqueue 0.690356 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34891 ms - Host latency: 1.48602 ms (enqueue 0.704761 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34862 ms - Host latency: 1.49047 ms (enqueue 0.709924 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34697 ms - Host latency: 1.48962 ms (enqueue 0.693408 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3481 ms - Host latency: 1.48983 ms (enqueue 0.691663 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35137 ms - Host latency: 1.49269 ms (enqueue 0.707715 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34924 ms - Host latency: 1.4916 ms (enqueue 0.687366 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34705 ms - Host latency: 1.48761 ms (enqueue 0.711926 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35005 ms - Host latency: 1.4934 ms (enqueue 0.68595 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35016 ms - Host latency: 1.49392 ms (enqueue 0.680859 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34811 ms - Host latency: 1.48877 ms (enqueue 0.686047 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34553 ms - Host latency: 1.48365 ms (enqueue 0.673303 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34861 ms - Host latency: 1.48759 ms (enqueue 0.692664 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3483 ms - Host latency: 1.48938 ms (enqueue 0.692932 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34572 ms - Host latency: 1.48658 ms (enqueue 0.684705 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3475 ms - Host latency: 1.48804 ms (enqueue 0.667249 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3769 ms - Host latency: 1.51953 ms (enqueue 0.674329 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.36315 ms - Host latency: 1.5042 ms (enqueue 0.681982 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3491 ms - Host latency: 1.48802 ms (enqueue 0.688818 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3475 ms - Host latency: 1.48715 ms (enqueue 0.702527 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35414 ms - Host latency: 1.4957 ms (enqueue 0.947778 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3568 ms - Host latency: 1.50011 ms (enqueue 0.73501 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35762 ms - Host latency: 1.49989 ms (enqueue 0.67561 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35425 ms - Host latency: 1.49274 ms (enqueue 0.685535 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35618 ms - Host latency: 1.49674 ms (enqueue 1.28928 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.38361 ms - Host latency: 1.52742 ms (enqueue 0.956226 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35188 ms - Host latency: 1.49489 ms (enqueue 0.727197 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34796 ms - Host latency: 1.48939 ms (enqueue 0.727881 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35629 ms - Host latency: 1.49957 ms (enqueue 0.718909 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35923 ms - Host latency: 1.50192 ms (enqueue 0.714661 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35558 ms - Host latency: 1.49556 ms (enqueue 0.723352 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.41876 ms - Host latency: 1.56062 ms (enqueue 0.717847 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35844 ms - Host latency: 1.50266 ms (enqueue 0.726636 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35159 ms - Host latency: 1.49263 ms (enqueue 0.706067 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35222 ms - Host latency: 1.49142 ms (enqueue 0.707983 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35201 ms - Host latency: 1.49446 ms (enqueue 0.702527 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35314 ms - Host latency: 1.496 ms (enqueue 0.717627 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35138 ms - Host latency: 1.49248 ms (enqueue 0.714087 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35084 ms - Host latency: 1.49021 ms (enqueue 0.726343 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35585 ms - Host latency: 1.49924 ms (enqueue 0.724353 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35403 ms - Host latency: 1.49387 ms (enqueue 0.717859 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35251 ms - Host latency: 1.49517 ms (enqueue 0.707825 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35229 ms - Host latency: 1.49231 ms (enqueue 0.730688 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35349 ms - Host latency: 1.49714 ms (enqueue 0.754199 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35076 ms - Host latency: 1.49597 ms (enqueue 0.751172 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35168 ms - Host latency: 1.49446 ms (enqueue 0.744165 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35688 ms - Host latency: 1.49844 ms (enqueue 0.742529 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35249 ms - Host latency: 1.49397 ms (enqueue 0.734424 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35486 ms - Host latency: 1.49861 ms (enqueue 0.725732 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34736 ms - Host latency: 1.48584 ms (enqueue 0.720728 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34851 ms - Host latency: 1.48892 ms (enqueue 0.741797 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34763 ms - Host latency: 1.48967 ms (enqueue 0.721313 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35146 ms - Host latency: 1.49202 ms (enqueue 0.732104 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34998 ms - Host latency: 1.49404 ms (enqueue 0.745239 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34766 ms - Host latency: 1.49268 ms (enqueue 0.727856 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35139 ms - Host latency: 1.49429 ms (enqueue 0.749561 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35049 ms - Host latency: 1.49006 ms (enqueue 0.685645 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34656 ms - Host latency: 1.48716 ms (enqueue 0.726465 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34976 ms - Host latency: 1.49316 ms (enqueue 0.709033 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35056 ms - Host latency: 1.48894 ms (enqueue 0.720752 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35247 ms - Host latency: 1.49673 ms (enqueue 0.716968 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34751 ms - Host latency: 1.49148 ms (enqueue 0.722168 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35007 ms - Host latency: 1.49253 ms (enqueue 0.716504 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35134 ms - Host latency: 1.49387 ms (enqueue 0.730908 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3467 ms - Host latency: 1.48999 ms (enqueue 0.705371 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34678 ms - Host latency: 1.48655 ms (enqueue 0.706958 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34934 ms - Host latency: 1.49077 ms (enqueue 0.718237 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35312 ms - Host latency: 1.49263 ms (enqueue 0.710791 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35178 ms - Host latency: 1.49211 ms (enqueue 0.7 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35281 ms - Host latency: 1.49736 ms (enqueue 0.683911 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35549 ms - Host latency: 1.49648 ms (enqueue 0.678784 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35037 ms - Host latency: 1.48806 ms (enqueue 0.695752 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34961 ms - Host latency: 1.49014 ms (enqueue 0.705054 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34861 ms - Host latency: 1.49255 ms (enqueue 0.689551 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35229 ms - Host latency: 1.496 ms (enqueue 0.694043 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34836 ms - Host latency: 1.48811 ms (enqueue 0.692065 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34885 ms - Host latency: 1.48767 ms (enqueue 0.696875 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35317 ms - Host latency: 1.49592 ms (enqueue 0.687524 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34951 ms - Host latency: 1.49126 ms (enqueue 0.691211 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34768 ms - Host latency: 1.48579 ms (enqueue 0.710547 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34761 ms - Host latency: 1.48892 ms (enqueue 0.709058 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34885 ms - Host latency: 1.49185 ms (enqueue 0.683643 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34963 ms - Host latency: 1.48867 ms (enqueue 0.683911 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34819 ms - Host latency: 1.48616 ms (enqueue 0.678467 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35144 ms - Host latency: 1.4927 ms (enqueue 0.683496 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34897 ms - Host latency: 1.48647 ms (enqueue 0.682642 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34875 ms - Host latency: 1.48606 ms (enqueue 0.69834 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35181 ms - Host latency: 1.49246 ms (enqueue 0.676807 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3563 ms - Host latency: 1.49766 ms (enqueue 0.680103 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35129 ms - Host latency: 1.49761 ms (enqueue 0.69165 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35107 ms - Host latency: 1.4936 ms (enqueue 0.675879 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35298 ms - Host latency: 1.49092 ms (enqueue 0.683228 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35464 ms - Host latency: 1.49207 ms (enqueue 0.691235 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35222 ms - Host latency: 1.49216 ms (enqueue 0.704297 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35488 ms - Host latency: 1.49546 ms (enqueue 0.705957 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35146 ms - Host latency: 1.49055 ms (enqueue 0.739209 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.3553 ms - Host latency: 1.49905 ms (enqueue 0.737305 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35295 ms - Host latency: 1.49502 ms (enqueue 0.716675 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35476 ms - Host latency: 1.49934 ms (enqueue 0.707202 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35374 ms - Host latency: 1.49658 ms (enqueue 0.714185 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35422 ms - Host latency: 1.49241 ms (enqueue 0.730078 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35142 ms - Host latency: 1.4927 ms (enqueue 0.702734 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.45562 ms - Host latency: 1.59692 ms (enqueue 0.728564 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.36921 ms - Host latency: 1.50718 ms (enqueue 0.731348 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.40979 ms - Host latency: 1.55261 ms (enqueue 0.712451 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.37217 ms - Host latency: 1.5137 ms (enqueue 0.722852 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35432 ms - Host latency: 1.49233 ms (enqueue 0.692432 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35171 ms - Host latency: 1.49316 ms (enqueue 0.694385 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35066 ms - Host latency: 1.49177 ms (enqueue 0.717993 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35112 ms - Host latency: 1.49165 ms (enqueue 0.718823 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35745 ms - Host latency: 1.50129 ms (enqueue 0.749976 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35325 ms - Host latency: 1.49792 ms (enqueue 0.72749 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35229 ms - Host latency: 1.49468 ms (enqueue 0.748511 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35203 ms - Host latency: 1.49651 ms (enqueue 0.712695 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.354 ms - Host latency: 1.49651 ms (enqueue 0.718091 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35398 ms - Host latency: 1.49646 ms (enqueue 0.731885 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35134 ms - Host latency: 1.49446 ms (enqueue 0.736206 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.34871 ms - Host latency: 1.48682 ms (enqueue 0.749365 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35364 ms - Host latency: 1.49268 ms (enqueue 0.711279 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35342 ms - Host latency: 1.4936 ms (enqueue 0.725879 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35159 ms - Host latency: 1.49417 ms (enqueue 0.754858 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.353 ms - Host latency: 1.49678 ms (enqueue 0.723242 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35251 ms - Host latency: 1.49465 ms (enqueue 0.719409 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.351 ms - Host latency: 1.48877 ms (enqueue 0.673511 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35269 ms - Host latency: 1.49705 ms (enqueue 0.702563 ms)
+[01/02/2026-17:10:12] [I] Average on 10 runs - GPU latency: 1.35527 ms - Host latency: 1.49824 ms (enqueue 0.718603 ms)
+[01/02/2026-17:10:12] [I] 
+[01/02/2026-17:10:12] [I] === Performance summary ===
+[01/02/2026-17:10:12] [I] Throughput: 727.603 qps
+[01/02/2026-17:10:12] [I] Latency: min = 1.46875 ms, max = 2.302 ms, mean = 1.51267 ms, median = 1.49084 ms, percentile(90%) = 1.50525 ms, percentile(95%) = 1.7085 ms, percentile(99%) = 1.98199 ms
+[01/02/2026-17:10:12] [I] Enqueue Time: min = 0.626465 ms, max = 1.59351 ms, mean = 0.718759 ms, median = 0.710358 ms, percentile(90%) = 0.757385 ms, percentile(95%) = 0.77417 ms, percentile(99%) = 0.994904 ms
+[01/02/2026-17:10:12] [I] H2D Latency: min = 0.112549 ms, max = 0.157227 ms, mean = 0.119157 ms, median = 0.119263 ms, percentile(90%) = 0.122314 ms, percentile(95%) = 0.123413 ms, percentile(99%) = 0.127075 ms
+[01/02/2026-17:10:12] [I] GPU Compute Time: min = 1.33325 ms, max = 2.15552 ms, mean = 1.37133 ms, median = 1.34961 ms, percentile(90%) = 1.36096 ms, percentile(95%) = 1.56567 ms, percentile(99%) = 1.8371 ms
+[01/02/2026-17:10:12] [I] D2H Latency: min = 0.0146484 ms, max = 0.0428467 ms, mean = 0.0221846 ms, median = 0.0212402 ms, percentile(90%) = 0.0263672 ms, percentile(95%) = 0.0270996 ms, percentile(99%) = 0.0283203 ms
+[01/02/2026-17:10:12] [I] Total Host Walltime: 3.00439 s
+[01/02/2026-17:10:12] [I] Total GPU Compute Time: 2.99773 s
+[01/02/2026-17:10:12] [W] * GPU compute time is unstable, with coefficient of variance = 6.81092%.
+[01/02/2026-17:10:12] [W]   If not already in use, locking GPU clock frequency or adding --useSpinWait may improve the stability.
+[01/02/2026-17:10:12] [I] Explanations of the performance metrics are printed in the verbose logs.
+[01/02/2026-17:10:12] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v101401] [b48] # trtexec --onnx=./qat_trt/ssdlite/ssdlite_qat_raw.onnx --saveEngine=./qat_trt/ssdlite/ssdlite_qat_int8.engine --fp16 --int8
+(torch) 17:10 😀 yao@robot:~/TEST/MobileNetV3-QAT$ 
+
+(torch) 17:10 😀 yao@robot:~/TEST/MobileNetV3-QAT$ export PYTHONPATH=mnv3/src:. && python qat_trt/trt_infer.py \
+  --engine ./qat_trt/ssdlite/ssdlite_qat_int8.engine \
+  --input /home/yao/TEST/MobileNetV3-QAT/dataset/images/test \
+  --img_size 320 \
+  --output_dir ./qat_trt/ssdlite/trt_outputs
+[01/02/2026-17:11:27] [TRT] [I] Loaded engine size: 9 MiB
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:28] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:11:29] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+(torch) 17:11 😀 yao@robot:~/TEST/MobileNetV3-QAT$ 
+
+(torch) 17:11 😀 yao@robot:~/TEST/MobileNetV3-QAT$ export PYTHONPATH=mnv3/src:. && python qat_trt/trt_eval.py \
+  --engine ./qat_trt/ssdlite/ssdlite_qat_int8.engine \
+  --data_root /home/yao/TEST/MobileNetV3-QAT/dataset \
+  --num_classes 2 \
+  --img_size 320
+[01/02/2026-17:12:13] [TRT] [I] Loaded engine size: 9 MiB
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:13] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:14] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:15] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+[01/02/2026-17:12:16] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 14 (MiB)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.08s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.22s).
+Accumulating evaluation results...
+DONE (t=0.05s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.113
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.174
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.134
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.001
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.311
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.592
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.113
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.177
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.231
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.069
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.407
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.629
+(torch) 17:12 😀 yao@robot:~/TEST/MobileNetV3-QAT$ 
